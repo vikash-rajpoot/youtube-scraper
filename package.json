@@ -1,0 +1,25 @@
+{
+    "name": "youtube-scraper",
+    "version": "1.0.0",
+    "description": "Download YouTube videos",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "nodemon index.js",
+        "search-examples": "node examples/searchExamples.js"
+    },
+    "keywords": [
+        "youtube",
+        "downloader",
+        "scraper"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@distube/ytdl-core": "^4.14.4",
+        "dotenv": "^16.4.5",
+        "mongoose": "^8.2.0",
+        "nodemon": "^3.1.14",
+        "puppeteer": "^24.0.0"
+    }
+}
