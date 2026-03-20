@@ -1,6 +1,9 @@
-const connectDB = require('./config/database');
-const Video = require('./models/Video');
-require('dotenv').config();
+// NOTE: This file references database files that don't exist in current structure
+// import connectDB from './config/database.js';
+// import Video from './models/Video.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 /**
  * Simple test to verify MongoDB connection

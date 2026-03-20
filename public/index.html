@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Scraper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="logo">🎥 YT Scraper</h1>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-view="library">Library</button>
+                <button class="nav-tab" data-view="search">Search</button>
+                <button class="nav-tab" data-view="channel">Channel</button>
+                <button class="nav-tab" data-view="single">Download</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Library View -->
+        <section id="libraryView" class="view active">
+            <div class="view-header">
+                <h2>Video Library</h2>
+                <div class="controls">
+                    <input type="text" id="searchInput" placeholder="Search videos..." class="search-input">
+                    <select id="filterSelect" class="filter-select">
+                        <option value="">All Videos</option>
+                        <option value="query">By Query</option>
+                        <option value="channel">By Channel</option>
+                    </select>
+                    <button id="refreshBtn" class="btn-secondary">Refresh</button>
+                </div>
+            </div>
+            <div id="videosList" class="videos-list">
+                <p class="empty-message">No videos yet. Start scraping to build your library!</p>
+            </div>
+        </section>
+
+        <!-- Search View -->
+        <section id="searchView" class="view">
+            <!-- <h2>Scrape by Search Query</h2> -->
+
+            <!-- Search View -->
+            <section id="searchView" class="view">
+                <h2>Scrape by Search Query</h2>
+                <form id="searchForm" class="form">
+                    <div class="form-group">
+                        <label for="searchQuery">Search Query</label>
+                        <input type="text" id="searchQuery" placeholder="e.g., machine learning tutorial" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="searchMaxVideos">Max Videos</label>
+                            <input type="number" id="searchMaxVideos" value="5" min="1" max="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="searchFilter">Filter</label>
+                            <select id="searchFilter">
+                                <option value="">All Videos</option>
+                                <option value="video">Videos Only</option>
+                                <option value="live">Live Videos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Start Scraping</button>
+                </form>
+            </section>
+
+            <!-- Channel View -->
+            <section id="channelView" class="view">
+                <h2>Scrape by Channel</h2>
+                <form id="channelForm" class="form">
+                    <div class="form-group">
+                        <label for="channelName">Channel Name or ID</label>
+                        <input type="text" id="channelName" placeholder="@username, channel ID, or username" required>
+                        <small>Use @username, UC... (channel ID), or just username</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="channelMaxVideos">Max Videos</label>
+                        <input type="number" id="channelMaxVideos" value="5" min="1" max="50" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Start Scraping</button>
+                </form>
+            </section>
+
+            <!-- Single Download View -->
+            <section id="singleView" class="view">
+                <h2>Download Single Video</h2>
+                <form id="singleVideoForm" class="form">
+                    <div class="form-group">
+                        <label for="videoUrl">Video URL</label>
+                        <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+                    </div>
+                    <button type="submit" class="btn-primary">Download</button>
+                </form>
+            </section>
+
+            <!-- Jobs Section -->
+            <aside class="jobs-sidebar">
+                <div class="sidebar-header">
+                    <h3>Active Jobs</h3>
+                    <button class="close-jobs">✕</button>
+                </div>
+                <div id="jobsList" class="jobs-list">
+                    <p class="empty-message">No active jobs</p>
+                </div>
+            </aside>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Video Player Modal -->
+    <div id="playerModal" class="player-modal hidden">
+        <div class="player-container">
+            <button class="player-close">✕</button>
+            <div class="player-wrapper">
+                <video id="videoPlayer" class="video-player" controls>
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="player-info">
+                <h3 id="playerTitle">Video Title</h3>
+                <p id="playerChannel">Channel Name</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

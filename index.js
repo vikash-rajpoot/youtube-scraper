@@ -1,15 +1,21 @@
-const ytdl = require('@distube/ytdl-core');
-const { exec } = require('child_process');
-const fs = require('fs');
-const path = require('path');
-const puppeteer = require('puppeteer');
-const { promisify } = require('util');
-const execPromise = promisify(exec);
-require('dotenv').config();
+import ytdl from '@distube/ytdl-core';
+import { exec } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import puppeteer from 'puppeteer';
+import { promisify } from 'util';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
-// MongoDB
-const connectDB = require('./config/database');
-const Video = require('./models/Video');
+const execPromise = promisify(exec);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config();
+
+// MongoDB - NOTE: These files don't exist in current structure
+// const connectDB = require('./config/database');
+// const Video = require('./models/Video');
 
 // YouTube video URL
 const searchURL = 'https://www.youtube.com/results?search_query=education&sp=CAASAhAJ';
